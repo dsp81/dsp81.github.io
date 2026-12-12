@@ -15,7 +15,7 @@
       links.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
     });
   }, { rootMargin: "-45% 0px -50% 0px" });
-  ["research", "projects", "experience", "about", "contact"].forEach((id) => {
+  ["research", "projects", "experience", "interests", "about"].forEach((id) => {
     const el = document.getElementById(id);
     if (el) spy.observe(el);
   });
@@ -25,26 +25,6 @@
     entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
   }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
   document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
-
-  /* resolution dial */
-  const frames = ["3.0", "2.0", "1.5", "1.0", "0.6", "0.3"];
-  frames.forEach((g) => { const i = new Image(); i.src = `assets/dial/gsd_${g}.jpg`; });
-  const range = document.getElementById("gsd");
-  const img = document.getElementById("gsdImg");
-  const out = document.getElementById("gsdOut");
-  const badge = document.getElementById("gsdBadge");
-  const setDial = () => {
-    const g = frames[+range.value];
-    range.style.setProperty("--p", (range.value / 5) * 100 + "%");
-    out.textContent = g + " m";
-    badge.textContent = "GSD " + g + " m";
-    img.classList.add("fading");
-    const next = new Image();
-    next.onload = () => { img.src = next.src; img.alt = `FlowSat generation at ${g} m ground sample distance`; img.classList.remove("fading"); };
-    next.src = `assets/dial/gsd_${g}.jpg`;
-  };
-  range.addEventListener("input", setDial);
-  range.style.setProperty("--p", "0%");
 
   /* hover previews: reveal on hover/focus/tap, cycle slides while open */
   document.querySelectorAll(".peek[data-cycle]").forEach((card) => {

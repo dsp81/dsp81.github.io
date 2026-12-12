@@ -5,8 +5,8 @@ Personal research site. Plain HTML, CSS and a little JavaScript; no build step.
 ```
 index.html   all content
 styles.css   design tokens, layout (light theme)
-app.js       nav highlight, scroll reveal, the GSD dial, hover previews, copy buttons
-assets/      tiles/ (FlowSat generations), dial/ (GSD sweep), fsc/ (FlowSat-C), ref/ (FlowSat-Ref),
+app.js       nav highlight, scroll reveal, hover previews, copy buttons
+assets/      tiles/ (FlowSat generations), fsc/ (FlowSat-C), ref/ (FlowSat-Ref),
              proj/ (project cards), og.jpg (link preview)
 ```
 
